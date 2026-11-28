@@ -69,6 +69,9 @@ class FileManagerGUI:
 
         self.ping_backoff_max = 300.0
 
+        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self.shutting_down = False
+
     def start_progress_monitor(self):
         self.check_progress_queue()
         self.root.after(100, self.start_progress_monitor)
@@ -953,6 +956,30 @@ class FileManagerGUI:
                     self.root.after(0, self.refresh_files(True))
 
         threading.Thread(target=delete_thread, daemon=True).start()
+
+    def on_close(self):
+        if self.operation_in_progress and not self.connect_operation:
+            if not messagebox.askyesno(
+                "Подтверждение закрытия",
+                "Идёт передача файла.\nПрервать операцию и закрыть программу?"
+            ):
+                return
+
+        self.ping_stop.set()
+        self.connected = False
+        self.shutting_down = True
+
+        if self.client:
+            try:
+                self.client._force_close()
+            except Exception:
+                pass
+            self.client = None
+
+        try:
+            self.root.destroy()
+        except Exception:
+            pass
 
     def reset_progress(self, immediate=False):
         if immediate:
