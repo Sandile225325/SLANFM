@@ -1,0 +1,46 @@
+{
+  "connect_config": {
+    "default_port": "6666",
+    "non-tls_timeout": 10,
+    "tls_timeout": 20
+  },
+  "values_config": {
+    "chunk_size_range": [
+      1024,
+      10485760
+    ],
+    "timeout_range": [
+      1,
+      300
+    ]
+  },
+  "input_save_config": {
+    "ip": "127.0.0.1",
+    "port": ""
+  },
+  "authentication_config": {
+    "token": ""
+  },
+  "paths_config": {
+    "download_dir": "D:\\Downloads"
+  },
+  "status_bar_config": {
+    "status_bar": true,
+    "show_connection": true,
+    "show_rtt": true
+  },
+  "ping_config": {
+    "ping_enabled": true,
+    "ping_interval": 5.0
+  },
+  "theme_config": {
+    "theme": "system"
+  },
+  "interface_config": {
+    "progress_height": 14,
+    "progress_color_light": "#90EE90",
+    "progress_color_dark": "#38955F",
+    "accent_color_light": "#3B8ED0",
+    "accent_color_dark": "#1F6AA5"
+  }
+}
