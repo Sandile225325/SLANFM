@@ -4,9 +4,9 @@
     "upload_dir": "server_files",
     "max_file_size": 2147483648,
     "chunk_size": 65536,
-    "timeout": 60,
+    "timeout": 120,
     "can_clients_delete_files": true,
-    "auth_token": "",
+    "auth_token": ".",
     "tls_enabled": false,
     "cert_file": "certificate.crt",
     "key_file": "private_key.key",
@@ -21,9 +21,9 @@
     "ping_rate_limit_enabled": true,
     "ping_rate_limit_max": 20,
     "ping_rate_limit_window": 10,
-    "ping_min_interval": 1,
-    "progress_log_unit": "percent",
-    "progress_log_value": 20,
+    "ping_min_interval": 0.1,
+    "progress_log_unit": "mb",
+    "progress_log_value": 5,
     "clients_limit_enabled": false,
-    "clients_limit": 100
+    "clients_limit": 1
 }

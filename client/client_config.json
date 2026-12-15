@@ -15,14 +15,14 @@
     ]
   },
   "input_save_config": {
-    "ip": "",
+    "ip": "127.0.0.1",
     "port": ""
   },
   "authentication_config": {
     "token": ""
   },
   "paths_config": {
-    "download_dir": "downloads"
+    "download_dir": "D:\\Downloads"
   },
   "status_bar_config": {
     "status_bar": true,
